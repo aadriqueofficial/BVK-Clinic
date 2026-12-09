@@ -1,5 +1,6 @@
 import "server-only";
 import type { IntegrationCategory } from "@/generated/prisma/enums";
+import { gmailTransport, verifyGmail } from "@/lib/messaging/gmail";
 import { resolveSecret } from "@/lib/secrets";
 
 /**
@@ -178,11 +179,48 @@ class EmailAdapter extends BaseAdapter {
   async healthCheck(context: IntegrationContext): Promise<HealthResult> {
     const missing = this.missingRequirements(context);
     if (missing) return { healthy: false, detail: missing };
-    return probe(
-      "https://api.resend.com/domains",
-      { Authorization: `Bearer ${resolveSecret(context.credentialRef)}` },
-      "Resend",
+    const started = Date.now();
+    try {
+      const response = await fetch("https://api.resend.com/domains", {
+        headers: { Authorization: `Bearer ${resolveSecret(context.credentialRef)}` },
+        signal: AbortSignal.timeout(8_000),
+      });
+      const latencyMs = Date.now() - started;
+      if (response.ok) return { healthy: true, detail: "Resend accepted the credential.", latencyMs };
+      // Resend recommends keys that can only send. Such a key cannot list
+      // domains, and Resend says so by name — which proves the key is real.
+      const body = (await response.json().catch(() => null)) as { name?: unknown } | null;
+      if (response.status === 401 && body?.name === "restricted_api_key") {
+        return { healthy: true, detail: "Resend accepted the credential (sending only).", latencyMs };
+      }
+      return {
+        healthy: false,
+        detail:
+          response.status === 401 || response.status === 403
+            ? `Resend rejected the credential (${response.status}).`
+            : `Resend answered ${response.status}.`,
+        latencyMs,
+      };
+    } catch {
+      return { healthy: false, detail: "Resend could not be reached." };
+    }
+  }
+}
+
+/** Email from the clinic's own Gmail account, with a Google app password. */
+class GmailAdapter extends BaseAdapter {
+  readonly category = "EMAIL" as const;
+  readonly provider = "gmail-smtp";
+  readonly requiredConfig = ["user"] as const;
+
+  async healthCheck(context: IntegrationContext): Promise<HealthResult> {
+    const missing = this.missingRequirements(context);
+    if (missing) return { healthy: false, detail: missing };
+    const started = Date.now();
+    const result = await verifyGmail(
+      gmailTransport(String(context.config.user), resolveSecret(context.credentialRef)!),
     );
+    return { ...result, latencyMs: Date.now() - started };
   }
 }
 
@@ -190,6 +228,7 @@ const ADAPTERS: IntegrationProvider[] = [
   new WhatsAppAdapter(),
   new SmsAdapter(),
   new EmailAdapter(),
+  new GmailAdapter(),
 ];
 
 /**

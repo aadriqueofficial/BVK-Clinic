@@ -1,4 +1,5 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { BRAND } from "@/lib/brand";
 
 /**
  * Spec §31 — time-based one-time passwords (RFC 6238), the six-digit codes
@@ -79,7 +80,7 @@ export function matchTotp(secret: string, code: string, nowMs = Date.now()): num
 }
 
 /** The link an authenticator app reads from a QR code, or typed in. */
-export function otpauthUri(secret: string, account: string, issuer = "AADRIQUE Doctor OS"): string {
+export function otpauthUri(secret: string, account: string, issuer: string = BRAND.productName): string {
   const label = encodeURIComponent(`${issuer}:${account}`);
   const params = new URLSearchParams({ secret, issuer, algorithm: "SHA1", digits: String(DIGITS), period: String(STEP_SECONDS) });
   return `otpauth://totp/${label}?${params}`;

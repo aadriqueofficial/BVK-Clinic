@@ -172,6 +172,9 @@ before implementing a feature.
   never hold a transaction open, and a crash mid-send must leave a retryable
   record rather than a silent loss.
 - A message that still contains a `{{placeholder}}` is never sent.
+- Browser code imports template helpers from `@/lib/messaging/templates`,
+  never `@/lib/messaging`, which reaches the gateways and the Gmail mail
+  library (Node-only — the build fails if it lands in a client bundle).
 
 ## Analytics rules (spec §16)
 
@@ -206,6 +209,12 @@ before implementing a feature.
 
 ## Design system
 
+- The product is white-labelled: every name a person sees comes from
+  `src/lib/brand.ts` (and the mark from `Logo`). Never write a brand name
+  into a screen, email or message.
+- Staff may sign in with a username, stored as `<username>@<BRAND.usernameDomain>`
+  (a reserved `.invalid` domain) and mapped by `src/lib/auth/login-id.ts`.
+  Show accounts with `loginLabel`, never the raw address.
 - Tokens live in `src/app/globals.css`. Use semantic classes (`bg-card`,
   `text-muted-foreground`), not raw palette scales, in feature code.
 - Orange is an accent, navy ink carries structure, warm linen carries surface

@@ -10,6 +10,7 @@ import { Permission, hasPermission } from "@/lib/permissions";
 import { requireActor } from "@/server/context";
 import { listStaff } from "@/server/services/accounts";
 import type { Role } from "@/generated/prisma/enums";
+import { loginLabel } from "@/lib/auth/login-id";
 
 export const metadata: Metadata = { title: "Staff" };
 
@@ -73,7 +74,7 @@ export default async function StaffPage() {
                     <Badge variant="warning">Temporary password</Badge>
                   )}
                 </p>
-                <p className="truncate text-[13px] text-muted-foreground">{member.email}</p>
+                <p className="truncate text-[13px] text-muted-foreground">{loginLabel(member.email)}</p>
               </div>
               <Badge variant="outline" className="shrink-0">
                 {ROLE_LABEL[member.role]}

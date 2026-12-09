@@ -8,7 +8,7 @@ import { expectToast, signIn } from "./helpers";
 
 async function signInAs(page: Page, email: string, password: string) {
   await page.goto("/sign-in");
-  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Email or username").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
 }

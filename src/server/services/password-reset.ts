@@ -6,6 +6,8 @@ import { prisma } from "@/lib/db";
 import { platformEmail } from "@/lib/messaging/platform";
 import { rateLimit, resetRateLimit, signInKeys } from "@/lib/security/rate-limit";
 import { ServiceError } from "./errors";
+import { BRAND } from "@/lib/brand";
+import { isUsernameAccount, loginEmail } from "@/lib/auth/login-id";
 
 /**
  * Spec §31 — "I forgot my password".
@@ -30,7 +32,7 @@ export async function requestPasswordReset(
   rawEmail: string,
   address: string | null,
 ): Promise<{ via: "email" | "admin" | "none" }> {
-  const email = rawEmail.trim().toLowerCase();
+  const email = loginEmail(rawEmail);
   const byAddress = await rateLimit(`reset:ip:${address ?? "unknown"}`, ADDRESS_LIMIT);
   if (!byAddress.allowed) {
     throw new ServiceError("VALIDATION", "Too many requests. Try again in a few minutes.");
@@ -54,7 +56,8 @@ export async function requestPasswordReset(
   if (!user) return { via: "none" };
   const organizationId = user.memberships[0].organizationId;
 
-  const mailer = platformEmail();
+  // A username account has no mailbox: its admins reset it instead.
+  const mailer = isUsernameAccount(user.email) ? null : platformEmail();
   let via: "email" | "admin" = "admin";
 
   if (mailer) {
@@ -63,7 +66,7 @@ export async function requestPasswordReset(
     const receipt = await mailer.send({
       channel: "EMAIL",
       to: user.email,
-      subject: "Reset your AADRIQUE Doctor OS password",
+      subject: `Reset your ${BRAND.productName} password`,
       body: [
         `Hello ${user.name},`,
         "",

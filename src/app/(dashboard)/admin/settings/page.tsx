@@ -14,6 +14,7 @@ import { getOrganizationSettings } from "@/server/services/admin";
 import { getFeatures } from "@/server/services/features";
 import { ADD_ONS, ADD_ON_KEYS } from "@/lib/add-ons";
 import { VitalsStepToggle } from "@/components/admin/vitals-step-toggle";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -104,11 +105,11 @@ async function SettingsScreen() {
         <VitalsStepToggle enabled={features.opd.vitalsStep} />
       </Card>
 
-      {/* What this clinic's plan includes. Changed by AADRIQUE, not here. */}
+      {/* What this clinic's plan includes. Changed by support, not here. */}
       <Card className="mb-5 px-5 py-4">
         <p className="text-[14px] font-semibold">Add-ons</p>
         <p className="mt-0.5 text-[14px] text-muted-foreground">
-          The OPD core is always included. Contact AADRIQUE to add or remove an add-on.
+          The OPD core is always included. Contact {BRAND.support} to add or remove an add-on.
         </p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {ADD_ON_KEYS.map((key) => (

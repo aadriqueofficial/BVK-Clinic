@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/shell/logo";
 import { SignInForm } from "./sign-in-form";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -24,23 +25,22 @@ export default async function SignInPage({
           <Logo className="size-9" />
           <div className="leading-none">
             <p className="text-base font-semibold tracking-[0.02em]">
-              AADRIQUE
+              {BRAND.wordmark}
             </p>
             <p className="mt-1 font-display text-[14px] italic text-panel-muted">
-              Doctor OS
+              {BRAND.wordmarkSub}
             </p>
           </div>
         </div>
 
         <div className="relative max-w-lg">
           <h1 className="font-display text-5xl font-normal leading-[1.08] text-balance">
-            Your OPD.
+            {BRAND.headline}
             <br />
-            <em className="text-panel-emphasis">One intelligent workspace.</em>
+            <em className="text-panel-emphasis">{BRAND.headlineEmphasis}</em>
           </h1>
           <p className="mt-6 text-[15px] leading-relaxed text-panel-muted">
-            Appointments, queues, patient records, communication and AI
-            assistance — designed around the way doctors actually work.
+            {BRAND.description}
           </p>
 
           <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-panel-ink/15 pt-8">
@@ -62,7 +62,7 @@ export default async function SignInPage({
         </div>
 
         <p className="relative text-[13px] text-panel-muted">
-          AADRIQUE Doctor OS
+          {BRAND.legalName}
         </p>
       </section>
 
@@ -72,10 +72,10 @@ export default async function SignInPage({
             <Logo className="size-9" />
             <div className="leading-none">
               <p className="text-base font-semibold tracking-[0.02em]">
-                AADRIQUE
+                {BRAND.wordmark}
               </p>
               <p className="mt-1 font-display text-[14px] italic text-muted-foreground">
-                Doctor OS
+                {BRAND.wordmarkSub}
               </p>
             </div>
           </div>

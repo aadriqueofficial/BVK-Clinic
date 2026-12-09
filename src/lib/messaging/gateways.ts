@@ -186,6 +186,8 @@ export class ResendProvider implements MessagingProvider {
     private readonly apiKey: string,
     private readonly from: string,
     private readonly fetchImpl: Fetch = fetch,
+    /** Where a patient's reply goes, when the sending domain has no inbox. */
+    private readonly replyTo?: string,
   ) {}
 
   async send(message: OutboundMessage): Promise<DeliveryReceipt> {
@@ -198,6 +200,7 @@ export class ResendProvider implements MessagingProvider {
         to: [message.to],
         subject: message.subject ?? "A message from your clinic",
         text: message.body,
+        ...(this.replyTo ? { reply_to: this.replyTo } : {}),
       },
     );
 

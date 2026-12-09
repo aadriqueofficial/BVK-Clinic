@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { signInAction, type SignInState } from "./actions";
+import { BRAND } from "@/lib/brand";
 
 /**
  * The accounts the seed creates, offered so a reviewer can get in quickly —
@@ -42,12 +43,16 @@ export function SignInForm({ next, demo = false }: { next?: string; demo?: boole
             htmlFor="email"
             className="mb-1.5 block text-[14px] font-medium"
           >
-            Email
+            Email or username
           </label>
           <Input
             id="email"
             name="email"
-            type="email"
+            type="text"
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             autoComplete="username"
             required
             value={email}
@@ -126,7 +131,7 @@ export function SignInForm({ next, demo = false }: { next?: string; demo?: boole
               className="text-center font-mono tracking-[0.4em]"
             />
             <p className="mt-1.5 text-[13px] text-muted-foreground">
-              The six digits your authenticator app shows for AADRIQUE Doctor OS.
+              The six digits your authenticator app shows for {BRAND.productName}.
             </p>
           </div>
         )}

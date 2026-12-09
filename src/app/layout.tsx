@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { IBM_Plex_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
+import { BRAND } from "@/lib/brand";
 
 // Plex Sans: I, l and 1 are distinct shapes, which matters in drug names and doses.
 const body = IBM_Plex_Sans({
@@ -28,12 +29,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AADRIQUE Doctor OS",
-    template: "%s · AADRIQUE Doctor OS",
+    default: BRAND.productName,
+    template: `%s · ${BRAND.productName}`,
   },
-  description:
-    "Your OPD. One intelligent workspace. Appointments, queues, patient records, communication and AI assistance — designed around the way doctors actually work.",
-  applicationName: "AADRIQUE Doctor OS",
+  description: BRAND.description,
+  applicationName: BRAND.productName,
 };
 
 export const viewport: Viewport = {

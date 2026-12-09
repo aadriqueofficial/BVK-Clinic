@@ -30,6 +30,7 @@ import { useSession } from "@/lib/session";
 import { signOutAction } from "@/lib/auth/actions";
 import { useMounted } from "@/hooks/use-mounted";
 import type { Role } from "@/types";
+import { loginLabel } from "@/lib/auth/login-id";
 
 const ROLE_LABEL: Record<Role, string> = {
   SUPER_ADMIN: "Super Admin",
@@ -80,7 +81,7 @@ export function UserMenu() {
         <div className="px-2.5 py-2">
           <p className="text-sm font-semibold">{user.name}</p>
           <p className="truncate text-[13px] text-muted-foreground">
-            {user.email}
+            {loginLabel(user.email)}
           </p>
           <p className="mt-0.5 text-[13px] text-muted-foreground">
             {user.department ? `${user.department} · ` : ""}

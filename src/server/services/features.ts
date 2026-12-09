@@ -13,6 +13,7 @@ import { Permission, assertPermission } from "@/lib/permissions";
 import type { RequestActor } from "@/server/context";
 import { writeAudit } from "./audit";
 import { ServiceError, notFound } from "./errors";
+import { BRAND } from "@/lib/brand";
 
 /**
  * What this organization has switched on: licensed add-ons and how its OPD
@@ -52,7 +53,7 @@ export async function assertAddOn(actor: RequestActor, addOn: AddOn): Promise<vo
     throw new ServiceError(
       "FORBIDDEN",
       `${ADD_ONS[addOn].label} is an add-on this clinic has not enabled.`,
-      "Contact AADRIQUE to add it to your plan.",
+      `Contact ${BRAND.support} to add it to your plan.`,
     );
   }
 }

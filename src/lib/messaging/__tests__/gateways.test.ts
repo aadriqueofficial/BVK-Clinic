@@ -151,6 +151,16 @@ describe("Resend", () => {
       text: "Your token is A007.",
     });
   });
+
+  it("sends replies to the clinic's inbox when one is set", async () => {
+    const { impl, calls } = fakeFetch(200, { id: "em_2" });
+    await new ResendProvider("re_key", "care@clinic.in", impl, "clinic@gmail.com").send({
+      ...base,
+      channel: "EMAIL",
+      to: "asha@example.in",
+    });
+    assert.equal(calls[0].body.reply_to, "clinic@gmail.com");
+  });
 });
 
 describe("routing", () => {
@@ -167,6 +177,12 @@ describe("routing", () => {
       providerFor("EMAIL", { provider: "resend", config: { fromAddress: "a@b.in" }, credential: "k" }).name,
       "resend",
     );
+  });
+
+  it("sends email through Gmail when that is the clinic's provider", () => {
+    const route = { provider: "gmail-smtp", config: { user: "clinic@gmail.com" }, credential: "app pass" };
+    assert.equal(providerFor("EMAIL", route).name, "gmail");
+    assert.equal(providerFor("EMAIL", { ...route, config: {} }).name, "simulated");
   });
 
   it("falls back to simulated when a route is missing a setting", () => {

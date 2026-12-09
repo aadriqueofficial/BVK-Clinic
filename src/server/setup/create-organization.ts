@@ -29,11 +29,17 @@ export const newOrganizationSchema = z.object({
     .max(60),
   facilityName: z.string().trim().min(2).max(120),
   facilityCode: z.string().trim().toUpperCase().min(2).max(12),
+  addressLine: z.string().trim().max(200).optional(),
   city: z.string().trim().max(80).optional(),
+  state: z.string().trim().max(80).optional(),
+  postalCode: z.string().trim().max(12).optional(),
   phone: z.string().trim().max(20).optional(),
+  email: z.string().trim().toLowerCase().email().optional(),
   department: z.string().trim().min(2).max(80).default("General Medicine"),
   adminName: z.string().trim().min(2).max(120),
   adminEmail: z.string().trim().toLowerCase().email(),
+  /** The admin's password; a one-time password is generated when omitted. */
+  adminPassword: z.string().min(4).max(200).optional(),
 });
 
 export type NewOrganization = z.input<typeof newOrganizationSchema>;
@@ -53,7 +59,7 @@ export async function createOrganization(input: NewOrganization): Promise<{
     throw new Error(`${data.adminEmail} already has an account. Use a different email for this clinic's admin.`);
   }
 
-  const password = temporaryPassword();
+  const password = data.adminPassword ?? temporaryPassword();
   const passwordHash = await hashPassword(password);
   const phone = data.phone ? (canonicalPhone(data.phone) ?? data.phone) : null;
 
@@ -68,8 +74,12 @@ export async function createOrganization(input: NewOrganization): Promise<{
           organizationId: organization.id,
           name: data.facilityName,
           code: data.facilityCode,
+          addressLine: data.addressLine ?? null,
           city: data.city ?? null,
+          state: data.state ?? null,
+          postalCode: data.postalCode ?? null,
           phone,
+          email: data.email ?? null,
         },
         select: { id: true },
       });
@@ -86,7 +96,8 @@ export async function createOrganization(input: NewOrganization): Promise<{
           email: data.adminEmail,
           name: data.adminName,
           passwordHash,
-          mustChangePassword: true,
+          // A password chosen at setup was handed over deliberately.
+          mustChangePassword: !data.adminPassword,
           memberships: {
             create: { organizationId: organization.id, role: "HOSPITAL_ADMIN" },
           },

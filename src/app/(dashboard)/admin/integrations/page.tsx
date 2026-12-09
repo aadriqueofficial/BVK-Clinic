@@ -13,6 +13,7 @@ import { Permission, hasPermission } from "@/lib/permissions";
 import { requireActor } from "@/server/context";
 import { STATUS_LABEL, listIntegrations } from "@/server/services/integrations";
 import type { IntegrationStatus } from "@/generated/prisma/enums";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Integrations" };
 
@@ -64,8 +65,8 @@ async function IntegrationsScreen() {
           <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
           <p className="text-[13px] leading-relaxed text-muted-foreground">
             On a channel that is not connected, automatic messages are recorded
-            in the patient&rsquo;s history but not actually sent. AADRIQUE
-            connects a channel to your WhatsApp, SMS or email account.
+            in the patient&rsquo;s history but not actually sent. Contact {BRAND.support} to
+            connect a channel to your WhatsApp, SMS or email account.
           </p>
         </div>
       )}
@@ -75,7 +76,7 @@ async function IntegrationsScreen() {
           <EmptyState
             icon={Blocks}
             title="No channels set up yet"
-            description="WhatsApp, SMS and email appear here once AADRIQUE sets up your clinic."
+            description="WhatsApp, SMS and email appear here once your clinic is set up."
           />
         </Card>
       ) : (

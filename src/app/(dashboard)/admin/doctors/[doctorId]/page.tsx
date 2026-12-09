@@ -15,6 +15,7 @@ import { requireActor } from "@/server/context";
 import { listDepartments } from "@/server/services/admin";
 import { getDoctorProfile } from "@/server/services/doctors";
 import { ServiceError } from "@/server/services/errors";
+import { loginLabel } from "@/lib/auth/login-id";
 
 export const metadata: Metadata = { title: "Doctor" };
 
@@ -68,7 +69,7 @@ export default async function AdminDoctorPage({
             {profile.name}
           </h1>
           <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
-            {profile.email}
+            {loginLabel(profile.email)}
             <Badge variant="muted" className="font-mono">
               Tokens {profile.tokenPrefix}
             </Badge>

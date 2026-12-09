@@ -12,7 +12,7 @@ export const ACCOUNTS = {
 /** Signs in through the real form, as a person would, and waits to land. */
 export async function signIn(page: Page, who: keyof typeof ACCOUNTS) {
   await page.goto("/sign-in");
-  await page.getByLabel("Email", { exact: true }).fill(ACCOUNTS[who]);
+  await page.getByLabel("Email or username").fill(ACCOUNTS[who]);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).not.toHaveURL(/\/sign-in/);

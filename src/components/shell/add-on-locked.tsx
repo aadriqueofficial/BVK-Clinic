@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { ADD_ONS, type AddOn } from "@/lib/add-ons";
+import { BRAND } from "@/lib/brand";
 
 /**
  * A screen, or part of one, that belongs to an add-on the clinic has not
@@ -65,7 +66,7 @@ export function AddOnLocked({
             <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{note}</p>
           )}
           <p className="mt-3 text-[13px] font-medium">
-            Contact AADRIQUE to add it to your plan.
+            Contact {BRAND.support} to add it to your plan.
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import type { MessageChannel } from "@/generated/prisma/enums";
 import { Msg91Provider, ResendProvider, WhatsAppCloudProvider } from "./gateways";
+import { GmailProvider, gmailTransport } from "./gmail";
 
 /**
  * Spec §14 + §29 — the communication engine.
@@ -126,9 +127,22 @@ export function providerFor(
       if (phoneNumberId) return new WhatsAppCloudProvider(phoneNumberId, route.credential);
     }
     if (channel === "SMS") return new Msg91Provider(route.credential);
-    if (channel === "EMAIL") {
+    if (channel === "EMAIL" && route.provider === "gmail-smtp") {
+      const user = setting(route.config, "user");
+      if (user) {
+        return new GmailProvider(
+          user,
+          gmailTransport(user, route.credential),
+          setting(route.config, "fromName") ?? undefined,
+          setting(route.config, "replyTo") ?? undefined,
+        );
+      }
+    }
+    if (channel === "EMAIL" && route.provider !== "gmail-smtp") {
       const from = setting(route.config, "fromAddress");
-      if (from) return new ResendProvider(route.credential, from);
+      if (from) {
+        return new ResendProvider(route.credential, from, fetch, setting(route.config, "replyTo") ?? undefined);
+      }
     }
   }
   return SIMULATED[channel];
@@ -163,29 +177,7 @@ export function validateAddress(
   return null;
 }
 
-const PLACEHOLDER = /\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g;
-
-/** Placeholders a template body still expects. */
-export function placeholdersIn(body: string): string[] {
-  return [...new Set([...body.matchAll(PLACEHOLDER)].map((m) => m[1]))];
-}
-
-/**
- * Fills `{{name}}` placeholders.
- *
- * A value that is missing is left as its placeholder rather than replaced with
- * an empty string, so an unfinished message is obvious in the preview instead
- * of reaching a patient with a hole in it.
- */
-export function renderTemplate(
-  body: string,
-  variables: Record<string, string | null | undefined>,
-): string {
-  return body.replace(PLACEHOLDER, (match, name: string) => {
-    const value = variables[name];
-    return value == null || value === "" ? match : value;
-  });
-}
+export { placeholdersIn, renderTemplate } from "./templates";
 
 /** Spec §14 — a patient's per-channel consent. */
 export interface ChannelConsent {

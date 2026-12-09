@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { placeholdersIn, renderTemplate } from "@/lib/messaging";
+import { placeholdersIn, renderTemplate } from "@/lib/messaging/templates";
 import { KNOWN_VARIABLES } from "@/lib/workflow/triggers";
 import { saveTemplateAction } from "@/app/(dashboard)/admin/communications/actions";
 import type { TemplateEdit } from "@/server/services/automation-editor";

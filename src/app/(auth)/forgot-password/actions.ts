@@ -5,6 +5,7 @@ import { z } from "zod";
 import { callerAddress } from "@/lib/security/rate-limit";
 import { ServiceError } from "@/server/services/errors";
 import { requestPasswordReset } from "@/server/services/password-reset";
+import { loginEmail } from "@/lib/auth/login-id";
 
 export interface ForgotState {
   sent?: boolean;
@@ -16,8 +17,8 @@ export interface ForgotState {
  * used to find out who has an account.
  */
 export async function forgotPasswordAction(_prev: ForgotState, form: FormData): Promise<ForgotState> {
-  const email = z.string().trim().email().max(200).safeParse(form.get("email"));
-  if (!email.success) return { error: "Enter the email you sign in with." };
+  const email = z.string().trim().max(200).transform(loginEmail).pipe(z.string().email()).safeParse(form.get("email"));
+  if (!email.success) return { error: "Enter the email or username you sign in with." };
   try {
     await requestPasswordReset(email.data, callerAddress(await headers()));
     return { sent: true };

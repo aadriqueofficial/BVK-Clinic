@@ -33,9 +33,9 @@ export function ForgotForm() {
     <form action={action} className="space-y-4">
       <div>
         <label htmlFor="email" className="mb-1.5 block text-[14px] font-medium">
-          Email
+          Email or username
         </label>
-        <Input id="email" name="email" type="email" autoComplete="username" required />
+        <Input id="email" name="email" type="text" inputMode="email" autoCapitalize="none" autoComplete="username" required />
       </div>
       {state.error && (
         <p role="alert" className="rounded-lg bg-destructive-soft px-3 py-2.5 text-[14px] text-destructive">

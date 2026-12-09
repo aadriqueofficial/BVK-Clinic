@@ -10,6 +10,7 @@ import { OnDutySwitch, PracticeSettings } from "@/components/doctors/doctor-sett
 import { WeekEditor } from "@/components/doctors/week-editor";
 import { requireActor, requireDoctorId } from "@/server/context";
 import { getDoctorProfile } from "@/server/services/doctors";
+import { loginLabel } from "@/lib/auth/login-id";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -76,7 +77,7 @@ async function Profile() {
               <CardTitle>Details</CardTitle>
             </CardHeader>
             <dl className="space-y-3 px-5 pb-5 text-[14px]">
-              <Detail label="Email" value={profile.email} />
+              <Detail label="Sign-in" value={loginLabel(profile.email)} />
               <Detail label="Qualifications" value={profile.qualifications} />
               <Detail label="Registration no." value={profile.registrationNo} mono />
               <Detail

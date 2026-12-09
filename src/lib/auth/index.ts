@@ -12,6 +12,7 @@ import { authConfig } from "./config";
 import { hashPassword, needsRehash, verifyPassword } from "./password";
 import { MfaInvalid, MfaRequired } from "./mfa-errors";
 import { consumeTotp } from "./two-factor";
+import { loginEmail } from "./login-id";
 
 /**
  * The full Auth.js setup, including the credentials provider.
@@ -21,7 +22,8 @@ import { consumeTotp } from "./two-factor";
  */
 
 const credentialsSchema = z.object({
-  email: z.string().email().max(320),
+  // A username becomes its account address before it is checked.
+  email: z.string().max(320).transform(loginEmail).pipe(z.string().email()),
   password: z.string().min(1).max(200),
   /** The authenticator code, once the password has been accepted. */
   code: z.string().max(12).optional(),

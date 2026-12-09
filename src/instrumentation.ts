@@ -1,5 +1,6 @@
 import type { Instrumentation } from "next";
 import { createAlertThrottle, errorReport } from "@/lib/observability/error-report";
+import { BRAND } from "@/lib/brand";
 
 /**
  * Spec §31 — server errors, reported.
@@ -33,7 +34,7 @@ export const onRequestError: Instrumentation.onRequestError = async (error, requ
       headers: { "Content-Type": "application/json" },
       // `text` is what Slack, Teams and Discord display; the rest is for anything else.
       body: JSON.stringify({
-        text: `AADRIQUE Doctor OS error on ${report.method} ${report.route ?? report.path}: ${report.name}: ${report.message}${report.digest ? ` (digest ${report.digest})` : ""}`,
+        text: `${BRAND.productName} error on ${report.method} ${report.route ?? report.path}: ${report.name}: ${report.message}${report.digest ? ` (digest ${report.digest})` : ""}`,
         report,
       }),
       signal: AbortSignal.timeout(3000),

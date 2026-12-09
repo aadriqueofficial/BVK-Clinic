@@ -22,7 +22,7 @@ test("a person turns on two-factor, and sign-in then asks for the code", async (
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto("/sign-in");
-  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Email or username").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(temporary);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.getByLabel("Temporary password").fill(temporary);
@@ -42,7 +42,7 @@ test("a person turns on two-factor, and sign-in then asks for the code", async (
   // Signed out, the password alone is not enough.
   await context.clearCookies();
   await page.goto("/sign-in");
-  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Email or username").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   const codeBox = page.getByLabel("Authenticator code");

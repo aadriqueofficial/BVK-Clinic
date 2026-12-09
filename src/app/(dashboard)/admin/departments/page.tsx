@@ -54,7 +54,7 @@ async function DepartmentsScreen() {
           <EmptyState
             icon={Building2}
             title="No departments yet"
-            description="Each department's limits appear here once AADRIQUE sets up your clinic."
+            description="Each department's limits appear here once your clinic is set up."
           />
         </Card>
       ) : (

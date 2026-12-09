@@ -4,6 +4,7 @@ import { Logo } from "@/components/shell/logo";
 import { homeFor } from "@/lib/nav";
 import { requireActor } from "@/server/context";
 import { PasswordForm } from "./password-form";
+import { loginLabel } from "@/lib/auth/login-id";
 
 export const metadata: Metadata = { title: "Change password" };
 
@@ -32,7 +33,7 @@ export default async function ChangePasswordPage() {
           <p className="mb-5 mt-1 text-[14px] text-muted-foreground">
             {forced
               ? `Welcome, ${actor.name}. You signed in with a temporary password — replace it with one only you know.`
-              : `Signed in as ${actor.email}.`}
+              : `Signed in as ${loginLabel(actor.email)}.`}
           </p>
           <PasswordForm forced={forced} />
         </div>

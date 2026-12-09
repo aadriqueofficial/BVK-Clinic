@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/shell/logo";
+import { BRAND } from "@/lib/brand";
 
 /** The narrow, centred frame the account-recovery pages share. */
 export function AuthCard({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
@@ -9,9 +10,9 @@ export function AuthCard({ title, description, children }: { title: string; desc
         <Link href="/sign-in" className="mb-8 flex items-center gap-3">
           <Logo className="size-9" />
           <span className="leading-none">
-            <span className="block text-base font-semibold tracking-[0.02em]">AADRIQUE</span>
+            <span className="block text-base font-semibold tracking-[0.02em]">{BRAND.wordmark}</span>
             <span className="mt-1 block font-display text-[14px] italic text-muted-foreground">
-              Doctor OS
+              {BRAND.wordmarkSub}
             </span>
           </span>
         </Link>

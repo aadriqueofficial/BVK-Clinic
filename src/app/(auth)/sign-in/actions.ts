@@ -5,6 +5,7 @@ import { AuthError, CredentialsSignin } from "next-auth";
 import { z } from "zod";
 import { signIn } from "@/lib/auth";
 import { landingForEmail } from "@/lib/auth/home";
+import { loginEmail } from "@/lib/auth/login-id";
 import {
   callerAddress,
   peekRateLimit,
@@ -12,7 +13,12 @@ import {
 } from "@/lib/security/rate-limit";
 
 const schema = z.object({
-  email: z.string().trim().min(1, "Enter your email").email("Enter a valid email"),
+  email: z
+    .string()
+    .trim()
+    .min(1, "Enter your email or username")
+    .transform(loginEmail)
+    .pipe(z.string().email("Enter a valid email or username")),
   password: z.string().min(1, "Enter your password"),
   // `formData.get` returns null for a field the form did not send — a
   // sign-in opened directly, with no page to return to.
@@ -97,7 +103,7 @@ export async function signInAction(
       return { needsCode: true, error: "That code is not right, or was already used. Wait for the next one." };
     }
     if (error instanceof AuthError) {
-      return { error: "That email and password do not match an account." };
+      return { error: "That sign-in and password do not match an account." };
     }
     // signIn throws a redirect on success — let it through. The counters are
     // cleared in `authorize`, which knows the attempt actually succeeded.

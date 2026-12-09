@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Forgot password" };
 
 export default function ForgotPasswordPage() {
   return (
-    <AuthCard title="Forgot your password?" description="Enter the email you sign in with.">
+    <AuthCard title="Forgot your password?" description="Enter the email or username you sign in with.">
       <ForgotForm />
     </AuthCard>
   );

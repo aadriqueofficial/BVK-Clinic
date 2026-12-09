@@ -31,7 +31,7 @@ describe("totp", () => {
   });
 
   it("builds an otpauth link apps understand", () => {
-    const uri = otpauthUri("ABC", "dr@example.test");
-    assert.match(uri, /^otpauth:\/\/totp\/AADRIQUE%20Doctor%20OS%3Adr%40example\.test\?secret=ABC&issuer=/);
+    const uri = otpauthUri("ABC", "dr@example.test", "Clinic OS");
+    assert.match(uri, /^otpauth:\/\/totp\/Clinic%20OS%3Adr%40example\.test\?secret=ABC&issuer=Clinic\+OS/);
   });
 });
