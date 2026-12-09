@@ -17,6 +17,7 @@
     "org:create": "tsx --conditions react-server scripts/create-organization.ts",
     "org:add-ons": "tsx --conditions react-server scripts/add-ons.ts",
     "org:setup-bvk": "tsx --conditions react-server scripts/setup-bvk.ts",
+    "user:set-pin": "tsx --conditions react-server scripts/set-pin.ts",
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset",
     "typecheck": "tsc --noEmit",
